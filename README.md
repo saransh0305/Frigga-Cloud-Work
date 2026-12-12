@@ -250,13 +250,13 @@ curl -i http://localhost:5001/api/health
 
 ---
 
-## AI Development Experience (Code0)
+## AI Development Experience Using Code0
 
-- While building this MERN stack app, I used **Code0** as an engineering review partner rather than a simple code generator, keeping full ownership of the design and architecture.
-- I used it to trace end-to-end data flow from React components and Axios interceptors through Express middleware down to Mongoose schemas and MongoDB Atlas transactions.
-- Cross-checking frontend state against backend route guards with Code0 helped me catch subtle edge cases—like stale auth responses, final-slot race conditions, and inconsistent error shapes—early on.
-- It accelerated my debugging and refactoring workflow by turning whole-repo inspections into practical fixes across validation, security checks, and module boundaries.
-- Pairing my own MERN development decisions with Code0's codebase-wide audits kept the application modular, reliable, and easy to maintain.
+1. Used **Code0** as an AI engineering assistant throughout the development of this MERN stack application. It helped me understand the existing codebase, explore how different parts of the application work and make better development decisions.
+
+2. Used Code0 to review my implementation and analyse different modules across the frontend and backend. It helped me identify areas that could be improved and approach problems with a better understanding of the overall application.
+
+3. Rather than depending entirely on AI-generated code, I maintained control over the design and implementation. I carefully reviewed Code0's suggestions, verified the relevant code and tested important application workflows to ensure everything worked as expected.
 
 ### Specific Tasks Where Code0 Was Used
 
