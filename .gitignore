@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build & deployment outputs
+dist/
+dist-ssr/
+build/
+.vercel/
+*.local
+
+# Logs & runtime artifacts
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.pid.lock
+*.seed
+
+# Test, coverage & cache outputs
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+tmp/
+temp/
+.tmp/
+.cache/
+.vite/
+.eslintcache
+.oxlintcache
+
+# OS-generated files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor, IDE & tooling files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+*.sw?
+*~
+.code0/
