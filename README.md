@@ -261,21 +261,25 @@ curl -i http://localhost:5001/api/health
 ### Specific Tasks Where Code0 Was Used
 
 1. **Architecture & Dependency Mapping**
-   - Mapped the complete request path from `React Router` and `AuthProvider` through the shared `/api` Axios client and Vite proxy into the Express backend.
-   - Checked how `User`, `Team`, and `JoinRequest` Mongoose models interact so team ownership, member slots, and request states stayed cleanly separated.
-   - Verified clear module boundaries across `client/`, `server/`, and `api/handler.js` so local development and prepared Vercel serverless deployment share the exact same Express app.
+   - Used Code0 to understand the overall MERN stack project structure and the responsibilities of the frontend and backend.
+   - Traced how React components communicate with backend API endpoints.
+   - Explored how Express routes, controllers, and Mongoose models are connected.
+   - Used the insights to better understand the application's overall request and data flow.
 
-2. **API & Database Consistency Audit**
-   - Reviewed Express route middleware and controller logic to confirm JWT verification, live database role checks, and creator-only permissions were enforced on every protected endpoint.
-   - Audited input validation and error handling across controllers to keep HTTP status codes consistent and ensure sensitive fields like `passwordHash` are never exposed.
-   - Inspected database writes for final-slot request approvals and team deletion cascades to confirm Mongoose transactions and unique indexes protect data integrity.
+2. **API & Database Review**
+   - Reviewed the backend API routes and controllers to understand how different operations are handled.
+   - Examined how MongoDB models define and store application data.
+   - Reviewed input validation, error handling, and API response structures.
+   - Used Code0's suggestions to identify areas where the backend implementation could be improved.
 
-3. **Integration Testing & Test Coverage**
-   - Traced core user flows—authentication, team creation, skill filtering, join request decisions, and admin moderation—to pinpoint critical frontend-backend integration points for testing.
-   - Designed positive, negative, and boundary test cases covering impossible calendar dates, bcrypt's 72-byte password limit, duplicate join requests, and stale 401 token race conditions.
-   - Structured both local unit checks and opt-in MongoDB Atlas integration tests using Node's built-in `node:test` runner so regressions are caught reliably.
+3. **Testing & Code Verification**
+   - Identified important application workflows that should be tested, including authentication and core team-related operations.
+   - Reviewed possible edge cases and scenarios where invalid or unexpected inputs could cause issues.
+   - Verified important application flows manually to check whether the frontend and backend worked correctly together.
+   - Used the review to identify potential gaps and areas requiring further testing.
 
-4. **Code Quality & Maintainability Review**
-   - Scanned React pages, custom hooks (`useApiResource`), and backend controllers to spot duplicated logic and tightly coupled helper functions.
-   - Standardized form validation, safe navigation redirects, and loading/error/empty UI states so components stay focused and easy to read.
-   - Kept frontend linting (`oxlint`) clean and preserved a clear separation of concerns across `components/`, `services/`, `routes/`, `controllers/`, and `models/`.
+4. **Code Quality & Maintainability**
+   - Reviewed frontend components and backend modules to understand code organization and identify repeated logic.
+   - Explored opportunities to make the code easier to read, maintain, and extend.
+   - Reviewed the separation of responsibilities across components, routes, controllers, and models.
+   - Evaluated Code0's suggestions and retained relevant improvements after reviewing the existing implementation.
