@@ -192,55 +192,90 @@ curl -i http://localhost:5001/api/health
 
 ### Screenshots
 
-> Add your 5 screenshots inside `screenshots/` and uncomment the image paths below.
+1. **Home Page**
 
-1. **Register Page**
-   <!-- ![Register Page](screenshots/01-register.png) -->
-   - New students can create an account by entering their name, email, password, and skills.
-   - All newly registered accounts start with the standard `user` role.
+   ![Home Page](screenshots/01-home.jpg)
+
+   - Welcomes visitors with a clear overview of the platform and direct calls to action to get started or sign in.
+   - Routes students straight into exploring open hackathon teams or creating a new account.
 
 2. **Login Page**
-   <!-- ![Login Page](screenshots/02-login.png) -->
-   - Existing users sign in with their email and password to receive a JWT session token.
-   - Logging in unlocks protected pages like Dashboard, Create Team, and My Requests.
+
+   ![Login Page](screenshots/02-login.png)
+
+   - Lets returning students sign in with their email and password to start an authenticated JWT session.
+   - Redirects signed-in users into their personal workspace and unlocks protected team actions.
 
 3. **User Dashboard**
-   <!-- ![Dashboard](screenshots/03-dashboard.png) -->
-   - Displays a quick starting workspace for signed-in users after login.
-   - Gives fast navigation to create teams, browse open teams, and check requests.
 
-4. **Create Team Page**
-   <!-- ![Create Team](screenshots/04-create-team.png) -->
-   - Lets authenticated students publish a team with hackathon details, required skills, and team capacity.
-   - The creator is automatically added as the first member of the team.
+   ![User Dashboard](screenshots/03-dashboard.png)
 
-5. **Browse Teams Page**
-   <!-- ![Browse Teams](screenshots/05-browse-teams.png) -->
-   - Public discovery view where anyone can search teams by keyword or filter by an exact skill.
-   - Each card shows team capacity, skills needed, and a link to view full details.
+   - Displays the logged-in user's profile summary, skills, and quick shortcuts for their next step.
+   - Acts as a central hub to jump directly into Browse Teams, My Teams, or Create Team.
+
+4. **Browse Teams Page**
+
+   ![Browse Teams Page](screenshots/04-browse-teams.png)
+
+   - Lets users search hackathons by name or description and filter teams by an exact required skill.
+   - Shows open team cards with event dates, current member counts, and links to view details or join.
+
+5. **My Teams Page**
+
+   ![My Teams Page](screenshots/05-my-teams.png)
+
+   - Shows all teams created by the logged-in user so they can edit details or review incoming join requests.
+   - Provides a quick **Create Team** action when the user is ready to start their first team.
+
+6. **My Requests Page**
+
+   ![My Requests Page](screenshots/06-my-requests.png)
+
+   - Lists every join request the student has sent along with its live Pending, Accepted, or Rejected status.
+   - Includes a refresh button to fetch the latest creator decisions and a shortcut back to Browse Teams.
+
+7. **Create Team Page**
+
+   ![Create Team Page](screenshots/07-create-team.png)
+
+   - Lets authenticated students publish a team with a hackathon name, future date, team size, description, and needed skills.
+   - Automatically adds the creator as the first member of the team once the form is submitted.
+
+8. **Admin Moderation Page**
+
+   ![Admin Moderation Page](screenshots/08-admin.png)
+
+   - Gives verified administrators a platform-wide view of all teams, sorted newest first.
+   - Allows admins to inspect team details or remove any team cleanly along with its associated join requests.
 
 ---
 
 ## AI Development Experience (Code0)
 
-- I used **Code0** as an AI coding assistant to understand, audit, and improve this MERN codebase faster and more accurately.
-- Instead of guessing how modules were connected, Code0 read the full frontend and backend together and gave clear, actionable feedback.
-- It helped spot hidden edge cases, tighten API and database checks, and improve overall code cleanliness without changing working features unnecessarily.
+- While building this MERN stack app, I used **Code0** as an engineering review partner rather than a simple code generator, keeping full ownership of the design and architecture.
+- I used it to trace end-to-end data flow from React components and Axios interceptors through Express middleware down to Mongoose schemas and MongoDB Atlas transactions.
+- Cross-checking frontend state against backend route guards with Code0 helped me catch subtle edge cases—like stale auth responses, final-slot race conditions, and inconsistent error shapes—early on.
+- It accelerated my debugging and refactoring workflow by turning whole-repo inspections into practical fixes across validation, security checks, and module boundaries.
+- Pairing my own MERN development decisions with Code0's codebase-wide audits kept the application modular, reliable, and easy to maintain.
 
 ### Specific Tasks Where Code0 Was Used
 
 1. **Architecture & Dependency Mapping**
-   - Used Code0 to analyze the MERN application architecture and map frontend-backend interactions.
-   - Identified clear dependencies between React components, Express APIs, and MongoDB models.
+   - Mapped the complete request path from `React Router` and `AuthProvider` through the shared `/api` Axios client and Vite proxy into the Express backend.
+   - Checked how `User`, `Team`, and `JoinRequest` Mongoose models interact so team ownership, member slots, and request states stayed cleanly separated.
+   - Verified clear module boundaries across `client/`, `server/`, and `api/handler.js` so local development and prepared Vercel serverless deployment share the exact same Express app.
 
 2. **API & Database Consistency Audit**
-   - Used Code0 to review backend API structures, request validations, database schemas, and error handling.
-   - Helped catch potential inconsistencies in data operations across routes and controllers.
+   - Reviewed Express route middleware and controller logic to confirm JWT verification, live database role checks, and creator-only permissions were enforced on every protected endpoint.
+   - Audited input validation and error handling across controllers to keep HTTP status codes consistent and ensure sensitive fields like `passwordHash` are never exposed.
+   - Inspected database writes for final-slot request approvals and team deletion cascades to confirm Mongoose transactions and unique indexes protect data integrity.
 
 3. **Integration Testing & Test Coverage**
-   - Used Code0 to identify critical application workflows and analyze frontend-backend integration points.
-   - Suggested positive, negative, and edge-case test scenarios for stronger coverage.
+   - Traced core user flows—authentication, team creation, skill filtering, join request decisions, and admin moderation—to pinpoint critical frontend-backend integration points for testing.
+   - Designed positive, negative, and boundary test cases covering impossible calendar dates, bcrypt's 72-byte password limit, duplicate join requests, and stale 401 token race conditions.
+   - Structured both local unit checks and opt-in MongoDB Atlas integration tests using Node's built-in `node:test` runner so regressions are caught reliably.
 
 4. **Code Quality & Maintainability Review**
-   - Used Code0 to spot code duplication, tightly coupled modules, and inconsistent coding patterns.
-   - Highlighted practical ways to improve code readability and long-term maintainability.
+   - Scanned React pages, custom hooks (`useApiResource`), and backend controllers to spot duplicated logic and tightly coupled helper functions.
+   - Standardized form validation, safe navigation redirects, and loading/error/empty UI states so components stay focused and easy to read.
+   - Kept frontend linting (`oxlint`) clean and preserved a clear separation of concerns across `components/`, `services/`, `routes/`, `controllers/`, and `models/`.
